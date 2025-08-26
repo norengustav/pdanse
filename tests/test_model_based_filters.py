@@ -288,6 +288,8 @@ def test_on_ssm_model(
         ssm_model_test = test_data_dict["model"]
         f_fn, f_ukf_fn = get_f_function(ssm_type_test)
 
+    print(f"h_fn_type_test {h_fn_type_test}", file=orig_stdout)    
+
     assert (
         h_fn_type == h_fn_type_test
     ), "Loaded model and test data are not corresponding to the same type of measurement fn. in the dataset"
@@ -318,29 +320,30 @@ def test_on_ssm_model(
 
     #####################################################################################################################################################################
     # Estimator baseline: Least Squares
-    N_test, Ty, dy = Y.shape
-    N_test, Tx, dx = X.shape
+    if "ls" in models_list:
+        N_test, Ty, dy = Y.shape
+        N_test, Tx, dx = X.shape
 
-    # Get the estimate using the least-squares (LS) baseline!
-    H_tensor = torch.from_numpy(
-        jacobian(
-            ssm_model_test.h_fn,
-            torch.randn(
-                ssm_model_test.n_states,
-            ),
-        ).numpy()
-    ).type(torch.FloatTensor)
-    H_tensor = torch.repeat_interleave(H_tensor.unsqueeze(0), N_test, dim=0)
-    # X_LS = torch.einsum('ijj,ikj->ikj',torch.pinverse(H_tensor),Y)
-    start_time_ls = timer()
-    X_LS = torch.zeros_like(X)
-    for i in range(Y.shape[0]):
-        for j in range(Y.shape[1]):
-            X_LS[i, j, :] = (
-                torch.pinverse(H_tensor[i]) @ Y[i, j, :].reshape((dy, 1))
-            ).reshape((dx,))
-    time_elapsed_ls = timer() - start_time_ls
-    X_estimated_dict["ls"]["est"] = X_LS
+        # Get the estimate using the least-squares (LS) baseline!
+        H_tensor = torch.from_numpy(
+            jacobian(
+                ssm_model_test.h_fn,
+                torch.randn(
+                    ssm_model_test.n_states,
+                ),
+            ).numpy()
+        ).type(torch.FloatTensor)
+        H_tensor = torch.repeat_interleave(H_tensor.unsqueeze(0), N_test, dim=0)
+        # X_LS = torch.einsum('ijj,ikj->ikj',torch.pinverse(H_tensor),Y)
+        start_time_ls = timer()
+        X_LS = torch.zeros_like(X)
+        for i in range(Y.shape[0]):
+            for j in range(Y.shape[1]):
+                X_LS[i, j, :] = (
+                    torch.pinverse(H_tensor[i]) @ Y[i, j, :].reshape((dy, 1))
+                ).reshape((dx,))
+        time_elapsed_ls = timer() - start_time_ls
+        X_estimated_dict["ls"]["est"] = X_LS
 
     #####################################################################################################################################################################
 
@@ -426,6 +429,7 @@ def test_on_ssm_model(
     # Estimator: PF
     if "pf" in models_list:
         print("Testing PF ...", file=orig_stdout)
+        print(f"h_fn {get_measurement_fn(fn_name=h_fn_type_test)}", file=orig_stdout)
         X_estimated_pf, Pk_estimated_pf, mse_arr_pf, time_elapsed_pf = test_pf_ssm(
             X_test=X,
             Y_test=Y,
@@ -436,6 +440,7 @@ def test_on_ssm_model(
             Cw_test=Cw,
             device=device,
             U_test=U_test if "Nonlinear1DSSM" in ssm_type_test else None,
+            orig_stdout=orig_stdout,
         )
         X_estimated_dict["pf"]["est"] = X_estimated_pf
         X_estimated_dict["pf"]["est_cov"] = Pk_estimated_pf
@@ -671,9 +676,9 @@ def test_on_ssm_model(
 if __name__ == "__main__":
     # Testing parameters
     ssm_name = "Lorenz"
-    h_fn_type = "relu"
+    h_fn_type = "highdim"
     m = 3
-    n = 3
+    n = 64
     T_train = 200
     N_train = 1000
     T_test = 2000
@@ -706,7 +711,7 @@ if __name__ == "__main__":
     smnr_dB_arr = np.array([0.0, 10.0, 20.0, 30.0])
     smnr_dB_dict_arr = ["{}dB".format(smnr_dB) for smnr_dB in smnr_dB_arr]
 
-    list_of_models_comparison = ["ls", "ukf", "pf"]
+    list_of_models_comparison = ["pf"]
     list_of_display_fmts = ["gp-.", "rd--", "ks--", "bo--"]
     list_of_metrics = ["nmse", "nmse_std", "mse_dB", "mse_dB_std", "time_elapsed"]
 

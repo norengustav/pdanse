@@ -13,6 +13,8 @@ from scipy.integrate import solve_ivp
 from bin.measurement_fns import get_measurement_fn
 from utils.utils import dB_to_lin
 
+import utils.utils
+
 # __file__ should be defined in this case
 PARENT_DIR = path.dirname(path.dirname(path.abspath(__file__)))
 sys.path.append(PARENT_DIR)
@@ -246,6 +248,9 @@ class LorenzSSM(object):
             x_lorenz_d = x_lorenz[0 : T : self.decimation_factor, :]
         else:
             x_lorenz_d = np.copy(x_lorenz)
+
+        #Normalize
+        # x_lorenz_d = utils.utils.normalize(x_lorenz_d)
 
         return x_lorenz_d
 

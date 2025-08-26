@@ -22,6 +22,7 @@ class PFModel(pyparticleest.models.nlg.NonlinearGaussianInitialGaussian):
         R=None,
         n_particles=10,
         device="cpu",
+        orig_stdout=None,
     ):
         # Initialize the device
         self.device = device
@@ -40,10 +41,11 @@ class PFModel(pyparticleest.models.nlg.NonlinearGaussianInitialGaussian):
             R
         )  # Covariance matrix of the measurement noise, we assume mesaurement noise v_k ~ N(0, R)
         self.initialize()
+        self.orig_stdout = orig_stdout
 
     def calc_f(self, particles, u, t):
         N_p = particles.shape[0]
-        particles_f = np.empty((N_p, self.n_obs))
+        particles_f = np.empty((N_p, self.n_states))
         for k in range(N_p):
             if u is None:
                 particles_f[k, :] = self.f_k(torch.from_numpy(particles[k, :]).type(torch.FloatTensor).to(self.device)).numpy()
@@ -63,9 +65,12 @@ class PFModel(pyparticleest.models.nlg.NonlinearGaussianInitialGaussian):
         return particles_f
 
     def calc_g(self, particles, t):
+        # print(f"particles.shape {particles.shape}, n_states {self.n_states}", file=self.orig_stdout)
+        # print(f"g_k {self.g_k}", file=self.orig_stdout)
         N_p = particles.shape[0]
-        particles_g = np.empty((N_p, self.n_states))
+        particles_g = np.empty((N_p, self.n_obs))
         for k in range(N_p):
+            # print(f"...shape {self.g_k(torch.from_numpy(particles[k, :])).shape}", file=self.orig_stdout)
             particles_g[k, :] = self.g_k(torch.from_numpy(particles[k, :]).type(torch.FloatTensor).to(self.device)).numpy()
         #particles_g = torch.Tensor(list(map(self.g_k, torch.from_numpy(particles).type(torch.FloatTensor).to(self.device)))).numpy().reshape((-1,self.n_states))
         #particles_g = self.g_k(torch.from_numpy(particles).type(torch.FloatTensor).to(self.device)).numpy()
@@ -104,8 +109,10 @@ class PFModel(pyparticleest.models.nlg.NonlinearGaussianInitialGaussian):
 
         MSE_PF_linear_arr = torch.zeros((N,)).type(torch.FloatTensor)
 
+        print(f"N = {N}", file=self.orig_stdout)
         start = timer()
         for i in range(0, N):
+            print(f"i {i}, time {timer() - start}", file=self.orig_stdout)
             self.initialize(R_k=Cw[i].numpy().copy())
             y_in = Y[i, :, :].numpy().squeeze()
             if U is not None:

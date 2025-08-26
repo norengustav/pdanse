@@ -1,18 +1,19 @@
 #!/bin/bash
 n_states=3
-n_obs=3
+n_obs=64
 N=100
 T=200
 dataset_type="LorenzSSM"
 sigma_e2_dB=-10.0
 model_type="gru"
 script_name="main_pdanse_opt.py"
-h_fn_type="relu"
-n_sup=10
+h_fn_type="highdim"
+n_sup=0
 
-for smnr in 20.0
+#for smnr in -5.0 0.0 10.0 20.0 30.0
+for smnr in 10.0
 do
-	python3.8 ${script_name} \
+	python ${script_name} \
 	--mode train \
 	--rnn_model_type ${model_type} \
 	--dataset_type ${dataset_type} \

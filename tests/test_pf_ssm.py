@@ -10,8 +10,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 sys.path.append(os.path.dirname(SCRIPT_DIR))
 from src.pf import PFModel
 
-def test_pf_ssm(X_test, Y_test, ssm_model_test, f_fn, h_fn, n_particles=500, Cw_test=None, U_test=None, device='cpu'):
-
+def test_pf_ssm(X_test, Y_test, ssm_model_test, f_fn, h_fn, n_particles=500, Cw_test=None, U_test=None, device='cpu', orig_stdout=None):
     # Initializing the extended Kalman filter model in PyTorch
     pf_model = PFModel(
         n_states=ssm_model_test.n_states,
@@ -21,7 +20,8 @@ def test_pf_ssm(X_test, Y_test, ssm_model_test, f_fn, h_fn, n_particles=500, Cw_
         Q=ssm_model_test.Ce, #For KalmanNet
         R=ssm_model_test.Cw, # For KalmanNet
         n_particles=n_particles,
-        device=device
+        device=device,
+        orig_stdout=orig_stdout,
     )
 
     # Get the estimates using an extended Kalman filter model

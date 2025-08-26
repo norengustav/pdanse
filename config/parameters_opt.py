@@ -724,9 +724,9 @@ def get_parameters(
             "J": J_GEN,
             "delta": DELTA_T_LORENZ63,
             "alpha": 0.0,  # alpha = 0.0, implies a Lorenz model
-            "H": get_H_DANSE(
-                type_="LorenzSSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="LorenzSSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_LORENZ63,
             "measurement_fn_type": measurment_fn_type,
             "decimate": True,
@@ -741,9 +741,9 @@ def get_parameters(
             "J": J_GEN,
             "delta": DELTA_T_LORENZ63,
             "alpha": 0.0,  # alpha = 0.0, implies a Lorenz model
-            "H": get_H_DANSE(
-                type_="LorenzSSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="LorenzSSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_LORENZ63,
             "measurement_fn_type": measurment_fn_type,
             "mu_e": np.zeros((n_states,)),
@@ -772,9 +772,9 @@ def get_parameters(
             "J": J_GEN,
             "delta": DELTA_T_CHEN,
             "alpha": 1.0,  # alpha = 0.0, implies a Lorenz model
-            "H": get_H_DANSE(
-                type_="ChenSSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="ChenSSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_CHEN / DECIMATION_FACTOR_CHEN,
             "measurement_fn_type": measurment_fn_type,
             "decimate": True,
@@ -789,9 +789,9 @@ def get_parameters(
             "J": J_GEN,
             "delta": DELTA_T_CHEN,
             "alpha": 1.0,  # alpha = 0.0, implies a Lorenz model
-            "H": get_H_DANSE(
-                type_="ChenSSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="ChenSSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_CHEN / DECIMATION_FACTOR_CHEN,
             "measurement_fn_type": measurment_fn_type,
             "decimate": True,
@@ -825,9 +825,9 @@ def get_parameters(
             "a": 0.2,
             "b": 0.2,
             "c": 5.7,
-            "H": get_H_DANSE(
-                type_="RosslerSSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="RosslerSSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_ROSSLER / DECIMATION_FACTOR_ROSSLER,
             "measurement_fn_type": measurment_fn_type,
             "decimate": True,
@@ -844,9 +844,9 @@ def get_parameters(
             "a": 0.2,
             "b": 0.2,
             "c": 5.7,
-            "H": get_H_DANSE(
-                type_="RosslerSSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="RosslerSSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_ROSSLER / DECIMATION_FACTOR_ROSSLER,
             "measurement_fn_type": measurment_fn_type,
             "decimate": True,
@@ -871,9 +871,9 @@ def get_parameters(
             "n_states": n_states,
             "n_obs": n_obs,
             "delta": DELTA_T_LORENZ96,
-            "H": get_H_DANSE(
-                type_="Lorenz96SSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="Lorenz96SSMn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_LORENZ96 / DECIMATION_FACTOR_LORENZ96,
             "measurement_fn_type": measurment_fn_type,
             "decimate": False,
@@ -885,9 +885,9 @@ def get_parameters(
             "n_states": n_states,
             "n_obs": n_obs,
             "delta": DELTA_T_LORENZ96,
-            "H": get_H_DANSE(
-                type_="Lorenz96SSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
-            ),  # By default, H is initialized to an identity matrix
+            # "H": get_H_DANSE(
+            #     type_="Lorenz96SSMrn{}".format(n_obs), n_states=n_states, n_obs=n_obs
+            # ),  # By default, H is initialized to an identity matrix
             "delta_d": DELTA_T_LORENZ96 / DECIMATION_FACTOR_LORENZ96,
             "measurement_fn_type": measurment_fn_type,
             "decimate": False,

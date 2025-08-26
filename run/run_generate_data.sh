@@ -3,7 +3,7 @@
 # Creator: Anubhab Ghosh, Nov 2023.
 
 # The python kernel version e.g. to run on python 3.8 version use: python3.8
-PYTHON="python3.8"
+PYTHON="python"
 
 # The number of i.i.d. trajectories each of length T that constitute the training data
 N=100
@@ -17,10 +17,10 @@ T=200
 n_states=3
 
 # Number of observations in a dynamical system
-n_obs=3
+n_obs=64
 
 # Measurement function type
-h_fn_type="relu"
+h_fn_type="highdim"
 
 # dataset_type defines the type of dynamical system, the general terminology, e.g. for the Lorenz 63 system, 
 # the type is LorenzSSM, similarly for Chen and Rossler attractor we have ChenSSM and RosslerSSM respectively.
@@ -41,7 +41,8 @@ output_path="./data/synthetic_data/"
 sigma_e2_dB=-10.0
 
 # For different signal-to-measurement-noise ratio (SMNRs), run the data generation 
-for smnr in 20.0
+#for smnr in -5.0 0.0 10.0 20.0 30.0
+for smnr in 10.0
 do
     ${PYTHON} ${script_name} \
     --n_states ${n_states} \

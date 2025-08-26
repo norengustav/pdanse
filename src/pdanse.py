@@ -49,6 +49,7 @@ class pDANSE(nn.Module):
         rnn_params_dict,
         kappa=0.2,
         device="cpu",
+        orig_stdout=None,
     ):
         super(pDANSE, self).__init__()
 
@@ -94,6 +95,8 @@ class pDANSE(nn.Module):
         # Posterior parameters
         self.mu_xt_yt_current = None
         self.L_xt_yt_current = None
+
+        self.orig_stdout = orig_stdout
 
     def push_to_device(self, x):
         """Push the given tensor to the device"""
@@ -163,6 +166,21 @@ class pDANSE(nn.Module):
 
     def compute_logpdf_Gaussian_expanded(self, input_, mean, cov):
         _, _, seq_length, input_dim = input_.shape
+        print(f"cov {cov.device}", file=self.orig_stdout)
+        print(f"input_ {input_.device}", file=self.orig_stdout)
+        print(f"mean {mean.device}", file=self.orig_stdout)
+        # print(f"cov {cov.device}", file=self.orig_stdout)
+        # einsumpart = torch.einsum(
+        #         "lnti,lnti->lnt",
+        #         (input_ - mean),
+        #         torch.einsum(
+        #             "lntij,lntj->lnti",
+        #             torch.inverse(cov),
+        #             (input_ - mean),
+        #         ),
+        #     ).sum(2)
+
+        logdetpart = cov.log()
         logprob = (
             -0.5 * input_dim * seq_length * math.log(math.pi * 2)
             - 0.5 * torch.logdet(cov).sum(2)
@@ -404,6 +422,7 @@ def train_pdanse(
     orig_stdout = sys.stdout
     f_tmp = open(training_logfile, "a")
     sys.stdout = f_tmp
+    model.orig_stdout = orig_stdout
 
     # Convergence monitoring (checks the convergence but not ES of the val_loss)
     model_monitor = ConvergenceMonitor(tol=min_delta, max_epochs=num_patience)
